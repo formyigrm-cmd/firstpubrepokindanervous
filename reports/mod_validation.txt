@@ -1,0 +1,49 @@
+PASS A 30 teams, 15-man max rosters, every roster id exists  players=425
+PASS B 15 East + 15 West
+PASS C every team has 5 starters + >=9 rotation players
+PASS D all 51 published-line players present
+PASS E trades applied (Labissiere DAL, Han Xu SAC, Clarkson PHI, Gordon MIN)
+PASS F sim wins correlate with published records (r>=0.85)  r=0.891 MAE=4.5
+PASS G league scoring plausible (112-122 ppg)  116.4
+
+STAR LINES  sim vs published (PTS/REB/AST)
+  Liam Melli       sim 37.1/7.7/8.7   pub 33.1/7.6/8.7
+  Ky Parker        sim 30.0/6.0/7.5   pub 30.1/6.6/8.0
+  Quincy Porter    sim 32.1/8.7/6.0   pub 28.9/8.4/5.1
+  Ryan Walton      sim 28.9/10.9/10.0   pub 27.3/11.2/10.0
+  Kylian Laurent   sim 26.4/12.5/4.0   pub 24.5/13.1/4.2
+  Elijah Belmont   sim 27.3/6.3/7.4   pub 26.9/6.0/7.5
+  Jonah Porter     sim 28.4/9.7/4.6   pub 26.7/8.9/4.8
+  Benji Waters     sim 24.3/7.5/3.4   pub 24.3/7.9/3.4
+  Cameron Collier  sim 24.3/5.7/2.9   pub 23.9/5.3/3.2
+  Khris Payne      sim 21.0/12.1/2.6   pub 23.1/12.9/2.4
+  Tyrese Quickley  sim 24.0/6.0/6.5   pub 22.9/5.7/6.4
+  Dasean Jackson   sim 19.5/4.1/9.7   pub 18.9/4.2/9.3
+PASS H star scoring within 3 ppg of published on average  mean abs err 1.43
+PASS G2 All-Star weekend runs (game, 3-pt contest, dunk contest)  v,day,selection,draft,replaced,teams,game,three
+
+AWARDS (sim, seed 303)
+  MVP   Liam Melli (DAL)
+  DPOY  Elijah Ellis (LAS)
+  ROY   Joey Walker (UTA)
+  6MOY  Terrell Davis (MIA)
+PASS I awards produced incl. rookies from the mod
+PASS J playoffs complete with champion + Finals MVP  DAL, FMVP Liam Melli
+
+PLAYOFF ROUNDS
+  R1 East CLE over MIL 4-1
+  R1 East MIA over WAS 4-1
+  R1 East ATL over BOS 4-2
+  R1 East KC over IND 4-1
+  R1 West LAS over UTA 4-1
+  R1 West LAL over NOP 4-1
+  R1 West SAS over MIN 4-1
+  R1 West DAL over SAC 4-0
+  R2 East MIA over CLE 4-2
+  R2 East ATL over KC 4-0
+  R2 West LAS over LAL 4-1
+  R2 West DAL over SAS 4-0
+  R3 East ATL over MIA 4-2
+  R3 West DAL over LAS 4-0
+  R4 Finals DAL over ATL 4-1
+ALL PASS

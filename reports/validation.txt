@@ -1,0 +1,8 @@
+PASS A box score/PBP reconciliation, 1000 games  0 problems
+PASS B seed determinism
+PASS C different seeds differ
+PASS D Hawks are the re-badged Suns roster
+PASS E rare events occur (OT, foul-outs, injuries) in 1000 games  OT 14, foul-outs in 163 games, injury games 193
+PASS F step-by-step equals quick sim (same engine/seed)
+PASS G prop over-rate matches predicted probability (out-of-sample)  actual 0.454 vs predicted 0.467 over 9600 props
+ALL PASS

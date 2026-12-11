@@ -1,0 +1,19 @@
+games 1500 bad 0 OT%% 3.3 sec 35.5
+pts     115.745  ref (112, 116) OK
+fga      88.753  ref (88, 92) OK
+fg%       0.476  ref (0.46, 0.48) OK
+3pa      41.208  ref (35, 40) <<<
+3p%       0.353  ref (0.355, 0.37) <<<
+fta      21.408  ref (22, 26) <<<
+ft%       0.780  ref (0.77, 0.79) OK
+orb      10.208  ref (9.5, 11) OK
+drb      35.857  ref (32, 35) <<<
+ast      22.249  ref (25, 27.5) <<<
+stl       7.328  ref (7, 8) OK
+blk       4.420  ref (4.5, 5.5) <<<
+tov      13.802  ref (13, 15) OK
+pf       18.925  ref (18.5, 21) OK
+poss    101.392  ref (98, 102) OK
+margin   14.067  ref (10, 13) <<<
+home      0.541  ref (0.54, 0.6) OK
+inj       0.217  ref (0.05, 0.4) OK

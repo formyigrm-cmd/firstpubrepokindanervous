@@ -1,0 +1,55 @@
+// Playoff bracket UI: two-sided bracket, click a series -> every game + box score. Needs a server (PORT) and GMLAB data fresh.
+const { chromium } = require('playwright'); const P = process.env.PORT || 8799, S = process.env.SHOTS || '/tmp/shots/'; let bad = 0;
+(async () => {
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1500, height: 1000 } });
+  await ctx.addInitScript(() => { try { localStorage.setItem('gmlab.notes', 'Public Beta 1.3') } catch (e) {} });
+  const pg = await ctx.newPage(); const errs = [];
+  pg.on('pageerror', e => errs.push('pageerror ' + e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text()) });
+  const ok = (n, c, i) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (i ? '  ' + i : '')); if (!c) bad++ };
+  const api = (p, body) => pg.evaluate(([p, body]) => fetch(p, body ? {method: 'POST', body: JSON.stringify(body)} : {}).then(r => r.json()), [p, body]);
+  await pg.goto(`http://localhost:${P}/`); await pg.waitForTimeout(3800); await pg.keyboard.press('Space'); await pg.waitForTimeout(1300);
+  await pg.click('#menuList .mi:nth-child(2)'); await pg.waitForTimeout(800);
+  await pg.waitForFunction(() => typeof SS !== 'undefined' && SS && document.querySelector('#sMy').options.length > 0, null, { timeout: 15000 });
+  ok('B0 Hawks (ATL) are the default team in the season wizard', (await pg.inputValue('#sMy')) === 'ATL');
+  if (await pg.isVisible('#sNew')) { await pg.fill('#sSeed', '77'); await pg.click('#sNew'); await pg.waitForTimeout(2500) }
+  await api('/api/season/advance', {days: 'end'});
+  await pg.evaluate(() => loadSeason()); await pg.waitForTimeout(1200);
+  await pg.click('#sTabs button[data-t="post"]'); await pg.waitForTimeout(800);
+  await api('/api/season/post', {mode: 'day'}); await pg.evaluate(() => loadSeason()); await pg.waitForTimeout(800);
+  await pg.click('#sTabs button[data-t="post"]'); await pg.waitForTimeout(500);
+  await pg.click('.seg button[data-v="bracket"]'); await pg.waitForTimeout(900);
+  ok('B1 play-in shown before the bracket exists', (await pg.$$('.bpi')).length === 1);
+  await pg.screenshot({ path: S + 'br_0_playin.png', fullPage: true });
+  for (let i = 0; i < 6; i++) await api('/api/season/post', {mode: 'day'});
+  await pg.evaluate(() => loadSeason()); await pg.waitForTimeout(1000);
+  await pg.click('#sTabs button[data-t="post"]'); await pg.waitForTimeout(700); await pg.click('.seg button[data-v="bracket"]'); await pg.waitForTimeout(1200);
+  const n1 = (await pg.$$('.bser:not(.tbd)')).length; ok('B2 round-1 series are drawn (' + n1 + ')', n1 === 8 || n1 >= 4);
+  ok('B3 future rounds show TBD placeholders', (await pg.$$('.bser.tbd')).length >= 4);
+  await pg.screenshot({ path: S + 'br_1_round1.png', fullPage: true });
+  await api('/api/season/post', {mode: 'round'}); await api('/api/season/post', {mode: 'round'});
+  await pg.evaluate(() => loadSeason()); await pg.waitForTimeout(1000);
+  await pg.click('#sTabs button[data-t="post"]'); await pg.waitForTimeout(700); await pg.click('.seg button[data-v="bracket"]'); await pg.waitForTimeout(1200);
+  // click a finished series -> all its box scores
+  const first = await pg.$('.bser:not(.tbd)[data-s]'); const sid = await first.getAttribute('data-s'); await first.click(); await pg.waitForTimeout(1500);
+  const ng = await pg.evaluate(id => SS.series.find(s => s.id === id).games.length, sid);
+  const rows = (await pg.$$('.bgm')).length; ok('B4 clicking a series lists EVERY game (' + rows + ' of ' + ng + ')', rows === ng && ng >= 4);
+  ok('B5 series leaders load from the box scores', (await pg.$$('.lr')).length >= 2);
+  ok('B6 each game row shows a score, date and box-score link', await pg.evaluate(() => [...document.querySelectorAll('.bgm')].every(r => /\d+/.test(r.querySelector('.gt').innerText) && r.querySelector('.pbx') && r.querySelector('.gd').innerText.length > 2)));
+  await pg.screenshot({ path: S + 'br_2_series_detail.png', fullPage: true });
+  await pg.click('.bgm:nth-child(2)'); await pg.waitForTimeout(1200);
+  ok('B7 a game row opens its full box score', await pg.evaluate(() => !!document.querySelector('.sheet.bx') && /MIN/.test(document.querySelector('.sheet.bx').innerText)));
+  await pg.screenshot({ path: S + 'br_3_series_boxscore.png' }); await pg.keyboard.press('Escape'); await pg.evaluate(() => document.querySelectorAll('.sheet.bx').forEach(x => x.remove()));
+  const before = await pg.evaluate(() => document.querySelector('.bser.sel').dataset.s); await pg.click('button[data-nav]:not([disabled]) >> nth=-1'); await pg.waitForTimeout(900);
+  ok('B8 Next series moves the selection', before !== await pg.evaluate(() => document.querySelector('.bser.sel').dataset.s));
+  await pg.click('[data-close]'); await pg.waitForTimeout(300); ok('B9 Close clears the detail panel', (await pg.$$('.bdet.empty')).length === 1);
+  await api('/api/season/post', {mode: 'end'}); await pg.evaluate(() => loadSeason()); await pg.waitForTimeout(1500);
+  await pg.click('#sTabs button[data-t="post"]'); await pg.waitForTimeout(700); await pg.click('.seg button[data-v="bracket"]'); await pg.waitForTimeout(1500);
+  ok('B10 all 15 series drawn after the Finals', (await pg.$$('.bser:not(.tbd)')).length === 15 && (await pg.$$('.bser.tbd')).length === 0);
+  ok('B11 champion trophy shown in the Finals column', (await pg.$$('.btro')).length === 1);
+  await pg.click('.bfin .bser'); await pg.waitForTimeout(1500); ok('B12 the Finals open with all their games', (await pg.$$('.bgm')).length >= 4);
+  await pg.screenshot({ path: S + 'br_4_finals_champion.png', fullPage: true });
+  await pg.setViewportSize({ width: 420, height: 900 }); await pg.waitForTimeout(500);
+  ok('B13 phone width: bracket scrolls inside its own box (page does not overflow)', await pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2));
+  await pg.screenshot({ path: S + 'br_5_phone.png' });
+  console.log(bad ? 'SOME FAIL' : 'ALL PASS', 'JS errors:', errs.length ? errs.slice(0, 4) : 'none'); await b.close();
+})();

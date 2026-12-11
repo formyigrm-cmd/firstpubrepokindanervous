@@ -1,0 +1,35 @@
+PASS A slate exists with players at every position  275 players
+PASS B slate only has teams playing today, nobody injured
+PASS C salaries within $3000-$15000 and stars cost more
+PASS D valid lineup accepted
+PASS E wrong-position pick rejected
+PASS F duplicate player rejected
+PASS G over-the-cap lineup rejected
+PASS H incomplete lineup rejected
+PASS I off-day player rejected
+PASS J enter stores the lineup
+PASS K play advanced exactly one day
+PASS L score equals manual fantasy total from game logs  137.0 vs 137.0
+PASS M leaderboard has 13 entries, ranks 1..13, sorted by score
+PASS N wallet change == prize - fee  10000 -> 9000
+PASS O hindsight-optimal >= my score and >= every CPU lineup  280.75
+PASS P optimal lineup respects the cap
+PASS Q cannot re-enter a finished day
+PASS R play without a lineup is refused
+PASS S deterministic for the same seed and lineup
+PASS U 25 more contests run without error; wallet never below zero  wallet 7500
+PASS V a sensible projection-based lineup is competitive: avg rank 2-9 of 13 (beatable but not trivial)  avg rank 6.2
+PASS W CPU managers beat random picks on average (smart-ish)  avg cpu 147
+PASS X persistence: reload restores wallet/history
+PASS Y new season resets DailyDraft
+PASS Z1 HTTP state returns slate, wallet, cap
+PASS Z2 HTTP enter ok
+PASS Z3 HTTP rejects bad lineup with an error
+PASS Z4 HTTP play returns result + board  82.5
+PASS Z5 state after play: day advanced, history length 1, wallet updated
+PASS Z6 play with no entry is a 400 error
+PASS Z7 after regular season DailyDraft reports no slate
+PASS Z8 advanced player API works
+PASS Z9 advanced team API works
+PASS Z10 dd.js and dd.css served
+ALL PASS

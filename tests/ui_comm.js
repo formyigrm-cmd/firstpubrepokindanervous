@@ -1,0 +1,37 @@
+const { chromium } = require('playwright');
+const S = process.env.SHOTS || '/tmp/shotscm/'; const P = process.env.PORT || 8793; let bad = 0;
+(async () => {
+  require('fs').mkdirSync(S, { recursive: true });
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+  await ctx.addInitScript(() => { try { localStorage.setItem('gmlab.notes', 'Public Beta 1.4') } catch (e) {} });
+  const pg = await ctx.newPage(); const errs = [];
+  pg.on('pageerror', e => errs.push('pageerror ' + e.message)); pg.on('console', m => { if (m.type() === 'error' && !/ERR_TUNNEL|fonts|status of 4/.test(m.text())) errs.push('console ' + m.text()) });
+  const ok = (n, c, i) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (i ? ' ' + i : '')); if (!c) bad++ };
+  const H = { 'X-Mode': 'gm', 'Content-Type': 'application/json' };
+  const post = (p, b) => pg.evaluate(async ([p, b, H]) => (await fetch(p, { method: 'POST', headers: H, body: JSON.stringify(b || {}) })).json(), [p, b, H]);
+  await pg.goto(`http://localhost:${P}/`); await pg.waitForTimeout(1500);
+  await post('/api/gm/new', { slot: 2, team: 'ATL', seasons: 3, seed: 5 }); await post('/api/season/advance', { days: 40 });
+  await pg.evaluate(() => window.GM && 0); await pg.reload(); await pg.waitForTimeout(3600); await pg.keyboard.press('Space'); await pg.waitForTimeout(1300);
+  await pg.click('#menuList .mi:nth-child(3)'); await pg.waitForTimeout(900);
+  await pg.click('.slot:nth-child(2)'); await pg.waitForTimeout(1200);
+  const ld = await pg.$('text=Continue'); if (ld) { await ld.click(); await pg.waitForTimeout(1500) }
+  await pg.click('#subnav button[data-v=tools]'); await pg.waitForTimeout(1200);
+  ok('tools has commissioner entry', !!(await pg.$('#tlCm'))); await pg.screenshot({ path: S + 'c1_tools.png' });
+  await pg.click('#tlCm'); await pg.waitForTimeout(1500); ok('commissioner screen', /Commissioner/.test(await pg.$eval('#v-gm', e => e.textContent))); await pg.screenshot({ path: S + 'c2_office.png', fullPage: true });
+  pg.on('dialog', d => d.accept('3'));
+  await pg.click('#cmLock'); await pg.waitForTimeout(1500); ok('lockout banner', /LOCKOUT/.test(await pg.$eval('#v-gm', e => e.textContent)));
+  await pg.click('[data-ld="30"]'); await pg.waitForTimeout(1200); ok('day 30', /DAY 30/.test(await pg.$eval('#v-gm', e => e.textContent)));
+  await pg.click('[data-ld="90"]'); await pg.waitForTimeout(1200); await pg.screenshot({ path: S + 'c3_lockout.png', fullPage: true });
+  await pg.click('#subnav button[data-v=hub]'); await pg.waitForTimeout(1200); ok('hub banner during lockout', /LEAGUE LOCKED OUT/.test(await pg.$eval('#v-gm', e => e.textContent))); await pg.screenshot({ path: S + 'c4_hub.png' });
+  await pg.click('#subnav button[data-v=tools]'); await pg.click('#tlCm'); await pg.waitForTimeout(1200);
+  await pg.click('#cmEndC'); await pg.waitForTimeout(1500); ok('resumed', !/LOCKOUT · DAY/.test(await pg.$eval('#v-gm', e => e.textContent)));
+  await pg.click('[data-su] >> nth=0'); await pg.waitForTimeout(1200); ok('suspension listed', /SUSP/.test(await pg.$eval('#v-gm', e => e.textContent)));
+  await pg.click('[data-ij] >> nth=1'); await pg.waitForTimeout(500); await pg.screenshot({ path: S + 'c4b_injury.png' });
+  await pg.selectOption('#ijT', 'torn Achilles'); await pg.click('[data-pg="80"]'); await pg.click('#ijOk'); await pg.waitForTimeout(1300);
+  ok('injury applied', /torn Achilles/.test(await pg.$eval('#v-gm', e => e.textContent)) && /80 games/.test(await pg.$eval('#v-gm', e => e.textContent)));
+  await pg.click('[data-bl] >> nth=2'); await pg.waitForTimeout(1000);
+  await pg.screenshot({ path: S + 'c5_after.png', fullPage: true });
+  const [dl] = await Promise.all([pg.waitForEvent('download'), pg.click('#cmBug').then(() => pg.click('#bgG'))]); ok('bug zip downloads', /bugreport/.test(dl.suggestedFilename()), dl.suggestedFilename());
+  await pg.setViewportSize({ width: 390, height: 800 }); await pg.waitForTimeout(500); await pg.screenshot({ path: S + 'c6_phone.png' });
+  ok('no page errors', errs.length === 0, errs.slice(0, 3).join(' | ')); console.log(bad ? 'FAILED' : 'ALL PASS'); await b.close();
+})();

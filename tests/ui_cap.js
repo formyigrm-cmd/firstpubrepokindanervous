@@ -1,0 +1,26 @@
+const { chromium } = require('playwright');
+const S = '/tmp/shots/'; const P = process.env.PORT || 8799;
+(async () => {
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(() => { try { localStorage.setItem('gmlab.notes', 'Public Beta 1.3') } catch (e) {} });
+  const pg = await ctx.newPage(); const errs = [];
+  pg.on('pageerror', e => errs.push('pageerror ' + e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text()) });
+  const ok = (n, c) => console.log((c ? 'PASS ' : 'FAIL ') + n);
+  const shot = async n => { await pg.waitForTimeout(600); await pg.screenshot({ path: S + n + '.png' }) };
+  await pg.goto(`http://localhost:${P}/`); await pg.evaluate(() => fetch('/api/gm/delete', {method: 'POST', headers: {'X-Mode': 'gm'}, body: JSON.stringify({slot: 1})})); await pg.reload(); await pg.waitForTimeout(3600); await pg.keyboard.press('Space'); await pg.waitForTimeout(1300);
+  await pg.click('#menuList .mi:nth-child(3)'); await pg.waitForTimeout(900);
+  await pg.click('[data-new="1"]'); await pg.click('.tcard[data-t="NYK"]'); await pg.click('[data-len="5"]'); await pg.click('#wzGo'); await pg.waitForSelector('.hub-hero', { timeout: 30000 });
+  ok('hub shows payroll card', await pg.isVisible('#v-gm .fin')); await shot('cap_1_hub');
+  await pg.click('#subnav button[data-v="roster"]'); await pg.waitForSelector('.rt'); ok('roster has salary column + payroll bar', (await pg.textContent('.rt')).includes('Salary') && await pg.isVisible('.pbar')); await shot('cap_2_roster');
+  await pg.click('#subnav button[data-v="trade"]'); await pg.waitForSelector('.as', { timeout: 8000 }); ok('trade machine lists assets', (await pg.$$('.as')).length > 20); await shot('cap_3_trade');
+  const row = (await pg.$$('[data-side="give"]'))[3]; await row.click(); await pg.waitForSelector('#tmSum .verdict'); await shot('cap_4_trade_selected');
+  await pg.click('#tmBlock'); await pg.waitForSelector('.sheet.gm .mr', { timeout: 15000 }).catch(() => {}); ok('trading block shows offers', await pg.isVisible('.sheet.gm [data-o]')); await shot('cap_5_block');
+  await pg.click('.sheet.gm [data-o]'); await pg.waitForSelector('#tmSum .verdict'); await pg.waitForTimeout(600);
+  const v = await pg.textContent('#tmSum .verdict'); ok('loaded offer evaluates (' + v + ')', /accept/i.test(v)); await shot('cap_6_offer_loaded');
+  const n0 = (await pg.$$('.mr')).length; await pg.click('#tmGo'); await pg.click('#gmYes'); await pg.waitForTimeout(1500); await shot('cap_7_after_trade');
+  ok('trade logged in history', (await pg.textContent('#v-gm')).includes('Sent:'));
+  await pg.click('#subnav button[data-v="cap"]'); await pg.waitForSelector('#v-gm table'); ok('payroll table has 30 teams', (await pg.$$('#v-gm table tr')).length >= 31); await shot('cap_8_payroll');
+  await pg.click('#subnav button[data-v="fa"]'); await pg.waitForSelector('#v-gm table'); await shot('cap_9_fa');
+  ok('no JS errors', errs.length === 0); if (errs.length) console.log(errs.slice(0, 5));
+  await b.close();
+})();

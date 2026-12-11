@@ -1,0 +1,20 @@
+PASS H every team has exactly 82 scheduled games  [82]
+PASS I 1230 games played; wins == losses league-wide
+PASS J every team 82 GP
+PASS K season deterministic for a seed
+PASS L player points == team points for season  277512
+PASS M All-NBA/All-Defense/All-Rookie have 3 teams of 5, no duplicate players
+PASS N rookies only on rookie lists
+PASS O injuries persisted across games  255 injuries logged
+PASS P live game for my team created, other games that day simulated
+PASS Q live game recorded on finish
+PASS R regular season end starts the play-in
+PASS S play-in stage 2 created (2 finals)
+PASS T playoffs have 8 series (16 teams) in round 1
+PASS U every series won 4-x with <=7 games
+PASS V 15 series, champion + Finals MVP from champion
+PASS W playoff player points == playoff game points  88
+PASS X home court 2-2-1-1-1
+PASS Y live playoff game for my team
+PASS Z live playoff game recorded
+ALL PASS

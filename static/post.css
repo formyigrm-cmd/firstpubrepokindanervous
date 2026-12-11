@@ -1,0 +1,44 @@
+/* Postseason daily schedule */
+.pdot{display:inline-grid;place-items:center;min-width:38px;height:24px;padding:0 6px;border-radius:7px;background:color-mix(in srgb,var(--c) 70%,#0b1020);font:800 11px var(--head);letter-spacing:.06em;color:#fff;border:1px solid color-mix(in srgb,var(--c) 60%,#fff 10%)}
+.pchamp{position:relative;overflow:hidden;border-radius:16px;padding:20px 24px;margin-bottom:12px;border:1px solid color-mix(in srgb,var(--c) 60%,#233153);background:radial-gradient(700px 220px at 100% 0%,color-mix(in srgb,var(--c) 45%,transparent),transparent 65%),linear-gradient(135deg,#101936,#0b1226)}
+.pchamp .k,.phead .k{font:800 11px var(--head);letter-spacing:.24em;color:var(--gold)}
+.pchamp h2{margin:4px 0;font-size:clamp(24px,3vw,38px);text-transform:uppercase}
+.pobar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pobar .k{font:800 11px var(--head);letter-spacing:.22em;color:var(--a);margin-right:8px}
+.pdays{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.pd{flex:0 0 auto;min-width:96px;padding:8px 10px;border-radius:12px;background:var(--p);border:1px solid var(--b);cursor:pointer;text-align:center;position:relative;transition:transform .12s,border-color .12s;display:flex;flex-direction:column;gap:1px}
+.pd:hover{transform:translateY(-2px);border-color:var(--a)}
+.pd.on{background:linear-gradient(180deg,rgba(25,211,255,.22),rgba(25,211,255,.05));border-color:var(--a);box-shadow:0 0 16px rgba(25,211,255,.25)}
+.pd .pdn{font:800 10px var(--head);letter-spacing:.18em;color:var(--m)}.pd b{font:800 15px var(--head)}
+.pd .pds{font-size:10px;color:var(--a);letter-spacing:.06em;white-space:nowrap}.pd .pdc{font-size:10px;color:var(--m)}
+.pd.hasme::after{content:"";position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--a2)}
+.pd.nx{border-style:dashed}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.phead h2{margin:2px 0;font-size:24px}
+.pflt{display:flex;gap:6px;flex-wrap:wrap}.pflt button{padding:6px 11px;font-size:12px}.pflt button.on{border-color:var(--a);color:var(--a);background:rgba(25,211,255,.1)}
+.pclin{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}.pclin span{padding:6px 11px;border-radius:99px;background:rgba(255,203,71,.1);border:1px solid rgba(255,203,71,.5);font-size:12.5px;display:inline-flex;gap:7px;align-items:center}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pg{position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--ca,#233153) 14%,var(--p)),var(--p) 45%,color-mix(in srgb,var(--ch,#233153) 14%,var(--p)));border:1px solid var(--b);border-radius:14px;padding:11px 14px 10px;cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s}
+.pg:hover{transform:translateY(-2px);border-color:var(--a);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.pg.mine{border-color:var(--a2);box-shadow:0 0 0 1px rgba(255,107,44,.35) inset}
+.pg.clinch::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--gold)}
+.pg.up{cursor:default;opacity:.85;border-style:dashed}.pg.up:hover{transform:none;box-shadow:none;border-color:var(--b)}
+.pgh{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.07em;color:var(--m);margin-bottom:7px;text-transform:uppercase}
+.pot{color:var(--gold);font-weight:800}.pfin{opacity:.6}.ptip{color:var(--a);font-weight:800}
+.pt{display:flex;align-items:center;gap:10px;padding:3px 0}.pt .pn{flex:1;color:#b9c6e0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt .ps{font:800 24px var(--head);color:#8d9ab6;min-width:42px;text-align:right}
+.pt.w .pn{color:#fff;font-weight:700}.pt.w .ps{color:#fff}
+.pgf{display:flex;justify-content:space-between;align-items:center;margin-top:7px;padding-top:7px;border-top:1px solid var(--b);font-size:12px}
+.psr{color:#b9c6e0}.psr.cl{color:var(--gold);font-weight:800}.pbx{color:var(--a);font-weight:700}
+
+/* round recap: series cards */
+.rr-s{background:linear-gradient(135deg,color-mix(in srgb,var(--ca) 14%,var(--p)),var(--p) 45%,color-mix(in srgb,var(--ch) 14%,var(--p)));border:1px solid var(--b);border-radius:14px;padding:11px 14px}
+.rr-s.mine{border-color:var(--a2);box-shadow:0 0 0 1px rgba(255,107,44,.35) inset}
+.rr-h{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.07em;color:var(--m);text-transform:uppercase;margin-bottom:6px;gap:6px}
+.rr-t{display:flex;align-items:center;gap:9px;padding:3px 0}.rr-t .sd{color:var(--m);font-size:11px;min-width:22px}.rr-t .pn{flex:1;color:#b9c6e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr-t.w .pn{color:#fff;font-weight:700}.rr-w{font:900 26px var(--head);color:#8d9ab6;min-width:26px;text-align:right}.rr-t.w .rr-w{color:var(--gold)}
+.rr-l{font-weight:800;margin:6px 0 4px;color:var(--gold);font-size:13px}
+.rr-g{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.rr-gc{padding:3px 7px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid var(--b);font-size:11px;cursor:pointer}.rr-gc:hover{border-color:var(--a);color:var(--a)}
+.rr-m{font-size:12.5px;margin-top:6px;padding-top:6px;border-top:1px solid var(--b)}
+
+#sScores,#sPostBody{display:block;min-width:0}#sScores>*{flex-shrink:0}.pdays{flex-shrink:0}.pobar{flex-shrink:0}

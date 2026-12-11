@@ -1,0 +1,15 @@
+players compared 287
+min  MAE 3.59 bias -3.34 | top-10 baseline avg 36.2 vs sim 30.8
+pts  MAE 2.08 bias -1.65 | top-10 baseline avg 29.5 vs sim 22.5
+reb  MAE 0.76 bias -0.36 | top-10 baseline avg 11.6 vs sim 9.8
+ast  MAE 0.99 bias -0.79 | top-10 baseline avg 8.7 vs sim 4.1
+tov  MAE 0.66 bias -0.27 | top-10 baseline avg 4.0 vs sim 4.1
+stl  MAE 0.29 bias -0.19 | top-10 baseline avg 2.1 vs sim 1.3
+blk  MAE 0.20 bias -0.14 | top-10 baseline avg 2.2 vs sim 1.5
+3pm  MAE 0.26 bias -0.08 | top-10 baseline avg 4.1 vs sim 3.4
+Shai Gilgeous-Alexander  min 32.8/30.0  pts 29.7/21.9  reb 4.3/3.7  ast 4.5/4.4  tov 2.2/3.8
+Luka Dončić              min 35.9/31.1  pts 38.6/28.3  reb 7.5/5.7  ast 7.6/5.1  tov 5.0/7.0
+Nasir Tolbert            min 33.0/29.3  pts 28.3/22.4  reb 4.6/3.7  ast 11.0/4.9  tov 3.1/5.4
+Nikola Jokić             min 36.3/30.3  pts 23.5/20.0  reb 10.8/9.4  ast 9.0/2.3  tov 3.0/2.2
+Cade Cunningham          min 34.5/30.2  pts 25.0/18.5  reb 5.2/4.3  ast 7.9/5.7  tov 3.2/5.3
+Victor Wembanyama        min 30.0/30.8  pts 30.3/24.5  reb 11.7/10.4  ast 2.8/1.6  tov 2.0/2.0

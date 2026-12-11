@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+const S = '/tmp/shots/';
+(async () => {
+  const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1440, height: 860 } }); const errs = [];
+  pg.on('pageerror', e => errs.push('pageerror ' + e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text()) });
+  const ok = (n, c) => console.log((c ? 'PASS ' : 'FAIL ') + n);
+  await pg.goto('http://localhost:8799/'); await pg.waitForTimeout(1200); await pg.screenshot({ path: S + 'shell_intro_early.png' });
+  await pg.waitForTimeout(2600); await pg.screenshot({ path: S + 'shell_intro_ready.png' });
+  ok('intro shows PRESS ANY KEY', await pg.isVisible('#introPress'));
+  await pg.keyboard.press('Space'); await pg.waitForTimeout(1500); ok('menu visible after key press', await pg.isVisible('#menu'));
+  ok('patch notes open on first launch', await pg.isVisible('.sheet')); await pg.screenshot({ path: S + 'shell_notes.png' });
+  await pg.click('#nOk'); await pg.waitForTimeout(500); await pg.screenshot({ path: S + 'shell_menu.png' });
+  await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('ArrowDown'); await pg.waitForTimeout(300); await pg.screenshot({ path: S + 'shell_menu_gm.png' });
+  ok('menu has 6 items', (await pg.$$('#menuList .mi')).length === 6);
+  await pg.click('#menuList .mi:nth-child(6)'); await pg.waitForTimeout(500); await pg.screenshot({ path: S + 'shell_mod.png' }); await pg.click('#nOk');
+  await pg.click('#menuList .mi:nth-child(1)'); await pg.waitForTimeout(900); ok('play now opens New Game', await pg.isVisible('#v-new')); await pg.screenshot({ path: S + 'shell_play.png' });
+  await pg.click('#hudBack'); await pg.waitForTimeout(600); ok('back returns to menu', await pg.isVisible('#menu'));
+  await pg.click('#menuList .mi:nth-child(2)'); await pg.waitForTimeout(900); ok('season opens', await pg.isVisible('#v-season')); await pg.screenshot({ path: S + 'shell_season.png' });
+  const html = await pg.content(); ok('no AI credit strings in the page', !/claude|anthropic/i.test(html));
+  console.log('JS errors:', errs.length ? errs : 'none'); await b.close();
+})();
