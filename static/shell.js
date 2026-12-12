@@ -218,3 +218,5 @@ function bootShell() {
   buildIntro(); buildMenu(); runIntro();
 }
 window.addEventListener('DOMContentLoaded', bootShell);
+
+if (location.hash === '#vault') window.addEventListener('load', () => setTimeout(() => window.openVault(), 1500));
